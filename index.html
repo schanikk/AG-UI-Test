@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generative UI Playground — A2UI · Open-JSON-UI · MCP-UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Generative UI Playground</h1>
+    <p class="subtitle">
+      Hands-on showcase of the three generative UI specs referenced by
+      <a href="https://docs.ag-ui.com/concepts/generative-ui-specs" target="_blank" rel="noopener">AG-UI</a>:
+      <strong>A2UI</strong> (Google) · <strong>Open-JSON-UI</strong> (OpenAI) · <strong>MCP-UI</strong> (Microsoft + Shopify).
+      AG-UI itself is the transport — these are the payload formats it can carry.
+    </p>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="a2ui" role="tab">A2UI — streaming JSONL surfaces</button>
+      <button class="tab" data-tab="openjsonui" role="tab">Open-JSON-UI — declarative tree</button>
+      <button class="tab" data-tab="mcpui" role="tab">MCP-UI — iframe resources</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================== A2UI ============================== -->
+    <section class="panel active" id="panel-a2ui">
+      <div class="concept-strip" id="a2ui-concepts"></div>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-header">
+            <h2>JSONL stream <span class="tag">agent → renderer</span></h2>
+            <div class="pane-actions">
+              <button id="a2ui-stream" class="btn primary">▶ Stream messages</button>
+              <button id="a2ui-reset" class="btn">Reset</button>
+            </div>
+          </div>
+          <pre class="code" id="a2ui-code"></pre>
+        </div>
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Rendered surface <span class="tag">progressive</span></h2>
+            <span class="status" id="a2ui-status">idle</span>
+          </div>
+          <div class="render-area" id="a2ui-render"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= Open-JSON-UI ========================= -->
+    <section class="panel" id="panel-openjsonui">
+      <div class="concept-strip" id="openjsonui-concepts"></div>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Component tree <span class="tag">declarative JSON</span></h2>
+            <div class="pane-actions">
+              <button id="openjsonui-render-btn" class="btn primary">Render tree</button>
+            </div>
+          </div>
+          <pre class="code" id="openjsonui-code"></pre>
+        </div>
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Rendered UI <span class="tag">client-mapped components</span></h2>
+          </div>
+          <div class="render-area" id="openjsonui-render"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= MCP-UI ============================= -->
+    <section class="panel" id="panel-mcpui">
+      <div class="concept-strip" id="mcpui-concepts"></div>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Tool result <span class="tag">MCP tool returns ui:// resource</span></h2>
+            <div class="pane-actions">
+              <button id="mcpui-render-btn" class="btn primary">Render resource</button>
+            </div>
+          </div>
+          <pre class="code" id="mcpui-code"></pre>
+        </div>
+        <div class="pane">
+          <div class="pane-header">
+            <h2>Sandboxed iframe <span class="tag">text/html resource</span></h2>
+          </div>
+          <div class="render-area" id="mcpui-render">
+            <p class="placeholder">Press “Render resource” to mount the ui:// widget in a sandboxed iframe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      AG-UI is not a generative UI spec — it is the bidirectional runtime protocol that carries these payloads
+      (as tool results, custom events, or state) between agent and app.
+      <a href="https://docs.ag-ui.com/concepts/generative-ui-specs" target="_blank" rel="noopener">docs.ag-ui.com/concepts/generative-ui-specs</a>
+    </p>
+  </footer>
+
+  <script src="samples.js"></script>
+  <script src="a2ui.js"></script>
+  <script src="openjsonui.js"></script>
+  <script src="mcpui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
